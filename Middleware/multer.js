@@ -9,7 +9,7 @@ const storage = multer.diskStorage({
         const date = Date.now()
         const randNumber = Math.floor(Math.random() * 1E8)
         const ext = file.originalname.split('.').pop()
-        const filename = `IMG-${date}-${randNumber}${ext}`
+        const filename = `IMG-${date}-${randNumber}.${ext}`
         callback(null, filename)
     }
 

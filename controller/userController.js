@@ -199,7 +199,7 @@ exports.forgotPassword = async (req, res) => {
 exports.resendOTP = async (req, res) => {
       try {
         const { email } = req.body;
-        const user = await userModel.findOne({ email: email.toLowerCase() });
+        const user = await User.findOne({ email: email.toLowerCase() });
         if (!user) {
           return res.status(404).json({
             message: 'User not found',
@@ -217,7 +217,7 @@ exports.resendOTP = async (req, res) => {
           lowerCaseAlphabets: false,
           specialChars: false,
         });
-        const otpExpiresAt = new Date(Date.now() + 5 * 60 * 1000);
+        const otpExpiresAt = new Date(Date.now() + 1 * 60 * 1000);
     
         const emailContent = {
           subject: 'Email Verification OTP',

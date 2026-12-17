@@ -4,7 +4,8 @@ const { Subcategory, Category } = require('../models');
 
 exports.createSubcategory = async (req, res) => {
 try {
-   const { name, categoryId } = req.body;
+   const { name } = req.body;
+   const { categoryId } = req.params
 
    const categoryExists = await Category.findByPk(categoryId);
 

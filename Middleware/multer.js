@@ -17,7 +17,7 @@ const storage = multer.diskStorage({
 
 
 const filefilter = (req, file, callback)=>{
-    if (file.mimetype.startWith('/image')){
+    if (file.mimetype.startsWith('/image')){
         callback(null, true)
     }else{
         callback(new Error('Only image accepted'))
@@ -25,13 +25,13 @@ const filefilter = (req, file, callback)=>{
 }
 
 const limits = {
-    filesize: 1024 * 1024 * 10
+    fileSize: 1024 * 1024 * 10
 }
 
-const upload = {
+const upload = multer({
     storage,
     filefilter,
     limits
-}
+});
 
 module.exports = upload

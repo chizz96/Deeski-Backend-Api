@@ -1,6 +1,6 @@
 const Joi = require('joi');
 
-const categoryValidation = (req, res, next) => {
+const subCategoriesValidation = (req, res, next) => {
 const schema = Joi.object({
     name: Joi.string().trim().required().messages({
     'string.empty': 'Category name is required',
@@ -23,7 +23,7 @@ next();
 
 
 
-const updateCategoryValidation = (req, res, next) => {
+const updatesubCategoryValidation = (req, res, next) => {
 const schema = Joi.object({
     name: Joi.string().trim().optional()
 });
@@ -41,7 +41,7 @@ next();
 
 
 module.exports = {
-categoryValidation,
-updateCategoryValidation
+subCategoriesValidation,
+updatesubCategoryValidation
 };
 

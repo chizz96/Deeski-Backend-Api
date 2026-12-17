@@ -3,8 +3,8 @@ require("dotenv").config()
 const PORT = process.env.PORT || 200;
 const sequelize = require("./databased/database")
 
-// const productRoute = require("./router/productRoutes")
-// const cartItemRoute = require("./router/cartitemRoutes")
+const productRoute = require("./router/productRoutes")
+const cartItemRoute = require("./router/cartitemRoutes")
 
 const userRouter = require("./router/userRoutes")
 const userProfileRouter = require("./router/userprofileRoute")
@@ -22,12 +22,13 @@ app.use(cors())
 app.use(express.json());
 app.use(morgan("dev"))
 
-// app.use(productRoute);
-// app.use(cartItemRoute);
+
+app.use(cartItemRoute);
 app.use(orderRouter);
 app.use(userRouter);
 app.use(userProfileRouter);
 app.use(categoryRouter);
+app.use(productRoute);
 app.use(subcategoryRouter);
 
 

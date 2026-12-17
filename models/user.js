@@ -16,6 +16,13 @@ module.exports = (sequelize, DataTypes) => {
         onUpdate: "CASCADE",
         onDelete: "CASCADE"
       })
+
+      User.hasOne(Cart, {
+        foreignKey: 'userId',
+        as: 'cart',
+        onUpdate: "CASCADE",
+        onDelete: "CASCADE"
+    })
     }
   }
   User.init({

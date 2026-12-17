@@ -217,7 +217,7 @@ exports.resendOTP = async (req, res) => {
           lowerCaseAlphabets: false,
           specialChars: false,
         });
-        const otpExpiresAt = new Date(Date.now() + 5 * 60 * 1000);
+        const otpExpiresAt = new Date(Date.now() + 1 * 60 * 1000);
     
         const emailContent = {
           subject: 'Email Verification OTP',

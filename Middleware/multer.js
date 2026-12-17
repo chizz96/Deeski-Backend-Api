@@ -16,7 +16,7 @@ const storage = multer.diskStorage({
 })
 
 
-const filefilter = (req, file, callback)=>{
+const fileFilter = (req, file, callback)=>{
     if (file.mimetype.startsWith('image/')){
         callback(null, true)
     }else{
@@ -30,7 +30,7 @@ const limits = {
 
 const upload = multer({
     storage,
-    filefilter,
+    fileFilter,
     limits
 });
 

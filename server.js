@@ -1,18 +1,24 @@
 const express = require("express")
 require("dotenv").config()
+const PORT = process.env.PORT || 200;
 const sequelize = require("./databased/database")
 
-const productRoute = require("./router/productRoutes")
-const cartItemRoute = require("./router/cartitemRoutes")
+// const productRoute = require("./router/productRoutes")
+// const cartItemRoute = require("./router/cartitemRoutes")
+
+const userRouter = require("./router/userRoutes")
+const userProfileRouter = require("./router/userprofileRoute")
+const orderRouter = require("./router/orderRoute")
 
 const app = express()
 
-const PORT = process.env.PORT || 200;
-
 app.use(express.json());
 
-app.use(productRoute);
-app.use(cartItemRoute);
+// app.use(productRoute);
+// app.use(cartItemRoute);
+app.use(orderRouter);
+app.use(userRouter);
+app.use(userProfileRouter);
 
 
 const connectToDb = async()=>{

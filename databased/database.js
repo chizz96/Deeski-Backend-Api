@@ -9,6 +9,9 @@ const port = process.env.DBPORT
 const sequelize = new Sequelize(name, user, password,{
     host: host,
     dialect: "mysql",
+    dialectOptions: {
+        allowPublicKeyRetrieval: true
+      },
     port:port
   
 })

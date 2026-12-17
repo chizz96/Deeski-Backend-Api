@@ -17,7 +17,7 @@ const storage = multer.diskStorage({
 
 
 const filefilter = (req, file, callback)=>{
-    if (file.mimetype.startsWith('/image')){
+    if (file.mimetype.startsWith('image/')){
         callback(null, true)
     }else{
         callback(new Error('Only image accepted'))

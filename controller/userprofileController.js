@@ -53,7 +53,7 @@ exports.editProfile = async (req, res) => {
 exports.getProfile = async (req, res) => {
     try {
       const { id } = req.user;
-      const user = await UserProfile.findById(id).select('fullName phoneNumber address profileBanner profileImage');
+      const user = await UserProfile.findByPk(id).select('fullName phoneNumber address profileBanner profileImage');
   
       if (!user) {
         return res.status(404).json({

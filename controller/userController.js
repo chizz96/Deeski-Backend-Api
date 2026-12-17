@@ -1,4 +1,4 @@
-const User = require('../models/user.js')
+const User = require('../models')
 const bcrypt = require('bcrypt')
 const  sendEmail  = require('../utils/email')
 const otp_generator = require('otp-generator')

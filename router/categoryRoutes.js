@@ -1,7 +1,7 @@
 const router = require('express').Router();
 const { createCategory, getAllCategories, getSingleCategory, updateCategory, deleteCategory } = require('../controller/categoryController');
 const upload = require('../Middleware/multer');
-const { categoryValidation, updateCategoryValidation } = require('../Middleware/validation/categoryValidation')
+const { categoryValidation, updateCategoryValidation } = require('../Middleware/validation/categoryValidator')
 
 router.post('/create-category', upload.single('image'), categoryValidation, createCategory );
 

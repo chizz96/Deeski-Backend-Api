@@ -1,14 +1,14 @@
-const User = require('../models')
+const { User } = require('../models')
 const bcrypt = require('bcrypt')
 const  sendEmail  = require('../utils/email')
 const otp_generator = require('otp-generator')
-const { signUpTemplate, resendOTPTemplate } = require('../utils/emailTemplates')
+const { signUpTemplate, resendOTPTemplate, forgetPasswordTemplete } = require('../utils/emailTemplates')
 
 exports.SignUp = async (req, res) => {
     try {
         const { fullName, email, password, confirmPassword } = req.body
 
-        const user = await User.findOne({ email: email.toLowerCase() });
+        const user = await User.findOne({where: {email} });
         if (user) {
           return res.status(400).json({
             message: `User with Email: ${email} already exists`,
@@ -29,11 +29,11 @@ exports.SignUp = async (req, res) => {
           upperCaseAlphabets: false,
           specialChars: false,
         });
-        const otpExpiresAt = new Date(Date.now() + 1 * 60 * 1000);
+        const otpExpiresAt = new Date(Date.now() + 2 * 60 * 1000);
     
         const data = {
           fullName,
-          email: email.toLowerCase(),
+          email,
           password: hashedPassword,
           otp,
           otpExpiresAt,
@@ -45,7 +45,7 @@ exports.SignUp = async (req, res) => {
           name: newUser.fullName,
           email: newUser.email,
           subject: 'Welcome to Zanzibar',
-          htmlContent: signUpTemplate(newUser.fullName, otp, otpExpiresAt.toLocaleString()),
+          htmlContent: signUpTemplate(newUser.fullName, otp),
         };
     
         await sendEmail(emailContent);
@@ -68,7 +68,7 @@ exports.SignUp = async (req, res) => {
       try {
         const { email, password } = req.body;
     
-        const user = await User.findOne({ email: email.toLowerCase() });
+        const user = await User.findOne({where: {email} });
         if (!user) {
           return res.status(404).json({
             message: 'User not found'
@@ -101,7 +101,6 @@ exports.SignUp = async (req, res) => {
             id: user._id,
             fullName: user.firstName,
             email: user.email,
-            isVerified: user.isVerified
           }
         });
       } catch (error) {
@@ -114,7 +113,7 @@ exports.SignUp = async (req, res) => {
 exports.verifyEmail = async (req, res) => {
       try {
         const { email, otp } = req.body;
-        const user = await User.findOne({ email: email.toLowerCase() });
+        const user = await User.findOne({where: {email} });
         if (!user) {
           return res.status(404).json({
             message: 'User not found',
@@ -142,7 +141,6 @@ exports.verifyEmail = async (req, res) => {
         res.status(200).json({
           message: 'Account verified successfully',
           data: {
-            id: user._id,
             fullName: user.fullName,
             email: user.email,
           },
@@ -157,7 +155,7 @@ exports.verifyEmail = async (req, res) => {
 exports.forgotPassword = async (req, res) => {
       try {
         const { email } = req.body;
-        const user = await User.findOne({ email: email.toLowerCase() });
+        const user = await User.findOne({ where:{email} });
         if (!user) {
           return res.status(404).json({
             message: 'User not found',
@@ -169,19 +167,20 @@ exports.forgotPassword = async (req, res) => {
           lowerCaseAlphabets: false,
           specialChars: false,
         });
-        const otpExpiresAt = new Date(Date.now() + 5 * 60 * 1000); 
+        const otpExpiresAt = new Date(Date.now() + 2 * 60 * 1000); 
     
-        const emailContent = {
-          subject: 'Password Reset',
-          email: user.email,
-          name: user.fullName,
-          htmlContent: `<html><head></head><body><p>Hello ${user.fullName},</p><p>Your password reset was initialized. Below is your OTP (valid for 5 minutes). If you did not initiate this request, please disregard this email.</p><br><h3>${otp}</h3></body></html>`,
-        };
+        const emailSend = {
+        fullName:user.fullName,
+        email:user.email,
+        subject:"Forgot Password",
+        htmlContent:forgetPasswordTemplete(user.firstName, otp )
+    }
+
     
         user.otp = otp;
         user.otpExpiresAt = otpExpiresAt;
     
-        await sendEmail(emailContent);
+        await sendEmail(emailSend);
         await user.save();
     
         res.status(200).json({
@@ -215,7 +214,7 @@ exports.resendOTP = async (req, res) => {
           lowerCaseAlphabets: false,
           specialChars: false,
         });
-        const otpExpiresAt = new Date(Date.now() + 1 * 60 * 1000);
+        const otpExpiresAt = new Date(Date.now() + 2 * 60 * 1000);
     
         const emailContent = {
           subject: 'Email Verification OTP',
@@ -250,7 +249,7 @@ exports.resetPassword = async (req, res) => {
           });
         }
     
-        const user = await User.findOne({ email: email.toLowerCase() });
+        const user = await User.findOne({ where:{email} });
         if (!user) {
           return res.status(404).json({
             message: 'User not found',

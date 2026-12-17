@@ -2,18 +2,29 @@ const router = require('express').Router()
 
 const { SignUp, Login, verifyEmail, forgotPassword, resendOTP, resetPassword, changePassword } = require('../controller/userController')
 
-router.post('/signup', SignUp)
+const {
+    registerValidation,
+    sendOtpValidation,
+    verifyOtpValidation,
+    loginValidation,
+    forgotPasswordValidation,
+    resetPasswordValidation,
+    changePasswordValidation,
+    validate,
+  } = require('../Middleware/validation/userValidation')
 
-router.post('/login', Login)
+router.post('/signup', validate(registerValidation), SignUp)
 
-router.post('/verifyemail', verifyEmail)
+router.post('/login', validate(loginValidation), Login)
 
-router.post('/forgotpassword', forgotPassword)
+router.post('/verifyemail', validate(verifyOtpValidation), verifyEmail)
 
-router.post('/resendotp', resendOTP)
+router.post('/forgotpassword', validate(forgotPasswordValidation), forgotPassword)
 
-router.post('/resetpassword', resetPassword)
+router.post('/resendotp', validate(sendOtpValidation), resendOTP)
 
-router.post('/changepassword', changePassword)
+router.post('/resetpassword', validate(resetPasswordValidation), resetPassword)
+
+router.post('/changepassword', validate(changePasswordValidation), changePassword)
 
 module.exports = router

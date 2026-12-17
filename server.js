@@ -20,7 +20,7 @@ const app = express()
 
 app.use(cors())
 app.use(express.json());
-app,use(morgan("dev")
+app,use(morgan("dev"))
 
 // app.use(productRoute);
 // app.use(cartItemRoute);

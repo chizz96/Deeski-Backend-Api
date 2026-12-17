@@ -47,10 +47,10 @@ const verifyOtpValidation = Joi.object({
             "any.required": "Email is required"
         }),
 
-    otp: Joi.string().length(6).pattern(/^[0-9]+$/).required()
+    otp: Joi.string().length(4).pattern(/^[0-9]+$/).required()
         .messages({
             "string.empty": "OTP is required",
-            "string.length": "OTP must contain exactly 6 digits",
+            "string.length": "OTP must contain exactly 4 digits",
             "string.pattern.base": "OTP must contain numbers only",
             "any.required": "OTP is required"
         })

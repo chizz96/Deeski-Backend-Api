@@ -1,4 +1,4 @@
-const UserProfile = require('../models/userprofile')
+const {UserProfile} = require('../models')
 const cloudinary = require('../config/cloudinary')
 const fs = require('fs')
 
@@ -6,7 +6,7 @@ exports.editProfile = async (req, res) => {
     try {
         const { fullname, phoneNumber, address } = req.body;
         const file = req.file
-        const user = await userModel.findOne({ email: email.toLowerCase() });
+        const user = await userModel.findOne({ where: {email} });
         if (!user) {
             return res.status(404).json({
                 message: `User with email ${email} not found`
@@ -53,8 +53,7 @@ exports.editProfile = async (req, res) => {
 exports.getProfile = async (req, res) => {
     try {
       const { id } = req.user;
-      const user = await UserProfile.findByPk(id).select('fullName phoneNumber address profileBanner profileImage');
-  
+      const user = await UserProfile.findByPk(id)
       if (!user) {
         return res.status(404).json({
           message: 'User not found',

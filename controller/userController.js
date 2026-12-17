@@ -29,7 +29,7 @@ exports.SignUp = async (req, res) => {
           upperCaseAlphabets: false,
           specialChars: false,
         });
-        const otpExpiresAt = new Date(Date.now() + 5 * 60 * 1000);
+        const otpExpiresAt = new Date(Date.now() + 1 * 60 * 1000);
     
         const data = {
           fullName,
@@ -145,8 +145,6 @@ exports.verifyEmail = async (req, res) => {
             id: user._id,
             fullName: user.fullName,
             email: user.email,
-            isVerified: user.isVerified,
-            profilePicture: user.profilePicture,
           },
         });
       } catch (error) {
@@ -296,7 +294,7 @@ exports.changePassword = async (req, res) => {
           });
         }
     
-        const user = await User.findById(id);
+        const user = await User.findByPk(id);
         if (!user) {
           return res.status(404).json({
             message: 'User not found',

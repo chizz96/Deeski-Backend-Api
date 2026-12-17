@@ -9,20 +9,28 @@ const sequelize = require("./databased/database")
 const userRouter = require("./router/userRoutes")
 const userProfileRouter = require("./router/userprofileRoute")
 const orderRouter = require("./router/orderRoute")
+const categoryRouter = require("./router/categoryRoutes")
+const subcategoryRouter = require("./router/subcategoryRoutes")
 const cors = require("cors")
-const morgan = require("morgan")
+const morgan =require("morgan")
+
+
 
 const app = express()
 
 app.use(cors())
 app.use(express.json());
-app.use(morgan("dev"))
+app,use(morgan("dev"))
 
 // app.use(productRoute);
 // app.use(cartItemRoute);
 app.use(orderRouter);
 app.use(userRouter);
 app.use(userProfileRouter);
+app.use(categoryRouter);
+app.use(subcategoryRouter);
+
+
 
 
 const connectToDb = async()=>{

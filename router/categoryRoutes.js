@@ -1,0 +1,19 @@
+const router = require('express').Router();
+const { createCategory, getAllCategories, getSingleCategory, updateCategory, deleteCategory } = require('../controller/categoryController');
+const upload = require('../Middleware/multer');
+const { categoryValidation, updateCategoryValidation } = require('../Middleware/validation/categoryValidation')
+
+router.post('/create-category', upload.single('image'), categoryValidation, createCategory );
+
+router.get('/getAll-categories', getAllCategories);
+
+router.get('/getOne-category', getSingleCategory);
+
+router.patch('/updateCategory', upload.single('image'),  updateCategoryValidation, updateCategory);
+
+router.delete('/delete-category', deleteCategory )
+
+
+
+
+module.exports = router

@@ -17,13 +17,13 @@ module.exports = (sequelize, DataTypes) => {
         onUpdate:"CASCADE",
         onDelete:"CASCADE"
       })
-      Order.belongsToMany(models.Product, {
-        through: models.orderItems,
-        foreignKey: "orderId",
-        otherKey: "productId",
-        onUpdate:"RESTRICT",
-        onDelete:"CASCADE"
-      })
+      // Order.belongsToMany(models.Product, {
+      //   through: models.orderItems,
+      //   foreignKey: "orderId",
+      //   otherKey: "productId",
+      //   onUpdate:"RESTRICT",
+      //   onDelete:"CASCADE"
+      // })
     }
     }
   

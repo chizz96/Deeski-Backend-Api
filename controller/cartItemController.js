@@ -1,6 +1,6 @@
 const { cartItem, Cart, Product } = ("../models")
 
-exports.AddtoCart = async(req, res)=>{
+exports.addToCart = async(req, res)=>{
     try{
         const { productId } = req.params
         const { userId } = req.user

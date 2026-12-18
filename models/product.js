@@ -10,7 +10,7 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      Product.belongsTo(models.subCategory,{
+      Product.belongsTo(models.Subcategory,{
         foreignKey: 'subCategoryId',
         as: 'subcategory',
         onDelete: 'CASCADE',

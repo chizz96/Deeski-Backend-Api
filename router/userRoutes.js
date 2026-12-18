@@ -1,6 +1,6 @@
 const router = require('express').Router()
 
-const { SignUp, Login, verifyEmail, forgotPassword, resendOTP, resetPassword, changePassword } = require('../controller/userController')
+const { SignUp, Login, verifyEmail, forgotPassword, resendOTP, resetPassword, changePassword, getAuthUsers } = require('../controller/userController')
 
 const {
     registerValidation,
@@ -26,5 +26,7 @@ router.post('/resendotp', validate(sendOtpValidation), resendOTP)
 router.post('/resetpassword', validate(resetPasswordValidation), resetPassword)
 
 router.post('/changepassword', validate(changePasswordValidation), changePassword)
+
+router.get('/api/auth/me', getAuthUsers)
 
 module.exports = router

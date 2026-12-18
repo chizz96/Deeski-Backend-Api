@@ -327,3 +327,31 @@ exports.changePassword = async (req, res) => {
         });
       }
     };
+
+
+    exports.getAuthUsers = async(req, res)=>{
+    try{
+        const{ id } = req.user
+        const user = await Users.findById(id)
+
+        if (!user){
+            return res.status(404).json({message:"User not found"})
+        }
+
+        const userResponse = {
+            fullName:user.fullName,
+            email:user.email
+        }
+
+
+        res.status(200).json({
+            message:"User found", data:userResponse
+        })
+
+    
+    }catch(error){
+        return res.status(500).json({
+            error:error.message
+          })
+    }
+}

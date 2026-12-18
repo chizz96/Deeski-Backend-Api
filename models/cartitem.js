@@ -66,8 +66,8 @@ module.exports = (sequelize, DataTypes) => {
       }
   }, {
     sequelize,
-    modelName: 'CartItem',
-    tableName: 'CartItems',
+    modelName: 'cartItem',
+    tableName: 'cartItems',
     timestamps: true
   });
   return cartItem;

@@ -10,7 +10,7 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      cartItem.belongsTo(models.product,{
+      cartItem.belongsTo(models.Product,{
         foreignKey: 'productId',
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE'

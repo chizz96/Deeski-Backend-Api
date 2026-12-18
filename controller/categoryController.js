@@ -104,34 +104,34 @@ try {
        message: error.message
     });
     }
-      };
+};
 
 
 
       
 
 exports.updateCategory = async (req, res) => {
-try {
- const { id } = req.params;
-       const{ name, description } = req.body;
-       const file = req.file
-       const category = await Category.findByPk(id);
+    try {
+        const { id } = req.params;
+        const{ name, description } = req.body;
+        const file = req.file
+        const category = await Category.findByPk(id);
 
 
- if (!category) {
-        fs.unlinkSync(file.path)
-        return res.status(404).json({
-         message:'Category not found'
+        if(!category) {
+                fs.unlinkSync(file.path)
+                return res.status(404).json({
+                message:'Category not found'
 
-        })
-       }
+                })
+            }
 
-       const data = {
-        name,
-        description
-       }
+        const data = {
+            name,
+            description
+        }
 
-    
+        
        if (file) {
         await  cloudinary.uploader.destroy(category.image.imageId);
 
@@ -142,7 +142,7 @@ try {
               imagePath: result.secure_url
         }
        }
-       const updatedCategory = await Category.Update(data);
+       const updatedCategory = await Category.Update(data, {where:{id}});
        res.status(200).json({
         message: "Category Updated Successfully",
         data: updatedCategory

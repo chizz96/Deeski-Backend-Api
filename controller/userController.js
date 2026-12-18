@@ -2,7 +2,7 @@ const { User } = require('../models')
 const bcrypt = require('bcrypt')
 const  sendEmail  = require('../utils/email')
 const otp_generator = require('otp-generator')
-const { signUpTemplate, resendOTPTemplate, forgetPasswordTemplete } = require('../utils/emailTemplates')
+const { signUpTemplete, resendOTPTemplete, forgetPasswordTemplete } = require('../utils/emailTemplates')
 
 exports.SignUp = async (req, res) => {
     try {
@@ -45,7 +45,7 @@ exports.SignUp = async (req, res) => {
           name: newUser.fullName,
           email: newUser.email,
           subject: 'Welcome to Zanzibar',
-          htmlContent: signUpTemplate(newUser.fullName, otp),
+          htmlContent: signUpTemplete(newUser.fullName, otp),
         };
     
         await sendEmail(emailContent);
@@ -220,7 +220,7 @@ exports.resendOTP = async (req, res) => {
           subject: 'Email Verification OTP',
           email: user.email,
           name: user.fullName,
-          htmlContent: resendOTPTemplate(user.fullName, otp, otpExpiresAt.toLocaleString()),
+          htmlContent: signUpTemplete(newUser.fullName, otp)
         };
     
         user.otp = otp;

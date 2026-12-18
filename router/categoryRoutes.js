@@ -8,11 +8,11 @@ router.post('/create-category', upload.single('image'), categoryValidation, crea
 
 router.get('/getAll-categories', getAllCategories);
 
-router.get('/getOne-category', getSingleCategory);
+router.get('/getOne-category/:id', getSingleCategory);
 
-router.patch('/updateCategory', upload.single('image'),  updateCategoryValidation, updateCategory);
+router.patch('/updateCategory/:id', upload.single('image'),  updateCategoryValidation, updateCategory);
 
-router.delete('/delete-category', deleteCategory )
+router.delete('/delete-category/:id', deleteCategory )
 
 
 

@@ -17,7 +17,7 @@ module.exports = (sequelize, DataTypes) => {
         as: 'products'
       })
 
-      Cart.belongsTo(User, {
+      Cart.belongsTo(models.User, {
         foreignKey: 'userId',
         as: 'user',
         onUpdate: "CASCADE",

@@ -9,11 +9,11 @@ router.post('/create-subcategory/categoryId', upload.single('image'), subCategor
 
 router.get('/getAll-subcategories', getAllSubcategories);
 
-router.get('/getOne-subcategory', getSingleSubcategory);
+router.get('/getOne-subcategory/:id', getSingleSubcategory);
 
-router.patch('/update-subcategory', upload.single('image'),  updatesubCategoryValidation, updateSubcategory);
+router.patch('/update-subcategory/:id', upload.single('image'),  updatesubCategoryValidation, updateSubcategory);
 
-router.delete('/delete-subcategory', deleteSubcategory )
+router.delete('/delete-subcategory/:id', deleteSubcategory )
 
 
 

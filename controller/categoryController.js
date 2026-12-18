@@ -142,7 +142,7 @@ exports.updateCategory = async (req, res) => {
               imagePath: result.secure_url
         }
        }
-       const updatedCategory = await Category.Update(data, {where:{id}});
+       const updatedCategory = await Category.update(data, {where:{id}});
        res.status(200).json({
         message: "Category Updated Successfully",
         data: updatedCategory

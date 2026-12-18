@@ -1,5 +1,5 @@
 const router = require('express').Router();
-const { addToCart, getCartItems, removeFromCart } = require('../controller/cartItemController');
+const { addToCart,updateCartItem, getCartItems, removeFromCart } = require('../controller/cartItemController');
 
 router.post('/api/cart', addToCart);
 router.get('/api/items', getCartItems);

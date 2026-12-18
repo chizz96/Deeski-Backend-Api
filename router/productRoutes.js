@@ -1,4 +1,4 @@
-const router = require("express").Router
+const router = require("express").Router()
 
 const {createProduct, getAllProduct, getOneProduct, updateProduct, deleteProduct, searchProduct } = require("../controller/productController")
 

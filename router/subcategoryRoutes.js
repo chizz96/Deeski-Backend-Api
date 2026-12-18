@@ -5,7 +5,7 @@ const { subCategoriesValidation, updatesubCategoryValidation } = require('../Mid
 //const { authenticate } = require('../Middleware/authentication')
 
 
-router.post('/create-subcategory/categoryId', upload.single('image'), subCategoriesValidation, createSubcategory );
+router.post('/create-subcategory/:categoryId', upload.single('image'), subCategoriesValidation, createSubcategory );
 
 router.get('/getAll-subcategories', getAllSubcategories);
 

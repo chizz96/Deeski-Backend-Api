@@ -19,7 +19,6 @@ module.exports = (sequelize, DataTypes) => {
       })
 
       Subcategory.hasMany(models.Product, {
-        foreignKey: 'subcategoryId',
         as: 'products',
         onDelete:'CASCADE',
         onUpdate: 'CASCADE'

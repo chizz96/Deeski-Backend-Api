@@ -29,7 +29,7 @@ exports.SignUp = async (req, res) => {
           upperCaseAlphabets: false,
           specialChars: false,
         });
-        const otpExpiresAt = new Date(Date.now() + 2 * 60 * 1000);
+        const otpExpiresAt = new Date(Date.now() + 1 * 60 * 1000);
     
         const data = {
           fullName,
@@ -37,6 +37,7 @@ exports.SignUp = async (req, res) => {
           password: hashedPassword,
           otp,
           otpExpiresAt,
+          role
         };
     
         const newUser = await User.create(data);
@@ -45,7 +46,7 @@ exports.SignUp = async (req, res) => {
           name: newUser.fullName,
           email: newUser.email,
           subject: 'Email verification',
-          htmlContent: signUpTemplete(newUser.fullName, otp),
+          htmlContent: signUpTemplete(newUser.fullName, newUser.otp),
         };
     
         await sendEmail(emailContent);
@@ -89,7 +90,7 @@ exports.SignUp = async (req, res) => {
         }
     
         const token = jwt.sign(
-          { id: user._id, email: user.email },
+          { id: user._id, email: user.email, role:user.role },
           process.env.JWT_SECRET,
           { expiresIn: '1d' }
         );
@@ -167,7 +168,7 @@ exports.forgotPassword = async (req, res) => {
           lowerCaseAlphabets: false,
           specialChars: false,
         });
-        const otpExpiresAt = new Date(Date.now() + 2 * 60 * 1000); 
+        const otpExpiresAt = new Date(Date.now() + 1 * 60 * 1000); 
     
         const emailSend = {
         fullName:user.fullName,
@@ -214,13 +215,13 @@ exports.resendOTP = async (req, res) => {
           lowerCaseAlphabets: false,
           specialChars: false,
         });
-        const otpExpiresAt = new Date(Date.now() + 2 * 60 * 1000);
+        const otpExpiresAt = new Date(Date.now() + 1 * 60 * 1000);
     
         const emailContent = {
           subject: 'Email Verification OTP',
           email: user.email,
           name: user.fullName,
-          htmlContent: signUpTemplete(user.fullName, otp)
+          htmlContent: signUpTemplete(user.fullName, user.otp)
         };
     
         user.otp = otp;
@@ -350,6 +351,32 @@ exports.changePassword = async (req, res) => {
 
     
     }catch(error){
+        return res.status(500).json({
+            error:error.message
+          })
+    }
+}
+
+exports.makeAdmin = async(req, res)=>{
+  try{
+    const { email } = req.body
+
+    const user = await User.findOne({where:{email}})
+
+    if (!user){
+      res.status(404).json({message:"User not Found"})
+    }
+
+    user.role = "Admin"
+
+    await user.save()
+
+    res.status(200).json({
+          message:"Successufully made user an admin",
+      })
+
+
+  }catch(error){
         return res.status(500).json({
             error:error.message
           })

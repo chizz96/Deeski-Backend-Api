@@ -10,6 +10,12 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
+      UserProfile.belongsTo(models.User, {
+        foreignKey: 'userId',
+        as: 'user',
+        onUpdate: "CASCADE",
+        onDelete: "CASCADE"
+      })
       // define association here
     }
   }
@@ -39,6 +45,16 @@ module.exports = (sequelize, DataTypes) => {
     profileBanner: {
       type: DataTypes.JSON,
       defaultValue: {}
+    },
+    userId: {
+      type: DataTypes.UUID,
+      allowNull:false,
+      references:{
+        model: "Users",
+        key:'id'
+      },
+      onDelete: 'CASCADE',
+      onUpdate: 'CASCADE'
     },
     createdAt: {
       allowNull: false,

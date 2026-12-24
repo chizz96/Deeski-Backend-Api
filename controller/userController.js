@@ -385,7 +385,7 @@ exports.makeAdmin = async(req, res)=>{
 
 exports.getAllUser = async(req, res)=>{
   try{
-    const user = await Category.findAll()
+    const user = await User.findAll()
 
     return res.status(200).json({
     message: 'All Users retrieved successfully',

@@ -1,4 +1,4 @@
-exports.signUpTemplete = (firstName, lastName, otp) => {
+exports.signUpTemplete = (fullName, otp) => {
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -86,7 +86,7 @@ exports.signUpTemplete = (firstName, lastName, otp) => {
         </div>
         <div class="content">
             <div class="greeting">
-                Hi <strong>${firstName} ${lastName}</strong>,
+                Hi <strong>${fullName}</strong>,
             </div>
             <div class="message">
                 Thank you for signing up! We're excited to have you on board. To complete your registration, please verify your email address using the OTP below.
@@ -95,7 +95,7 @@ exports.signUpTemplete = (firstName, lastName, otp) => {
                 <div style="color: #666; margin-bottom: 10px;">Your Verification Code:</div>
                 <div class="otp-code">${otp}</div>
                 <div class="otp-info">
-                    This code is valid for <strong> 2 minutes</strong>. Do not share this code with anyone.
+                    This code is valid for <strong> 1 minutes</strong>. Do not share this code with anyone.
                 </div>
             </div>
             <div class="message">

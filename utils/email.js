@@ -10,7 +10,7 @@ const sendEmail = async ( content ) => {
     try {
         const response = await client.transactionalEmails.sendTransacEmail({
             sender: {
-                name: "Facebook Clone",
+                name: "DEESKI",
                 email: process.env.BREVO_EMAIL
             },
             to:[{

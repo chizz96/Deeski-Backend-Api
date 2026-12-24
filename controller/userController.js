@@ -45,7 +45,7 @@ exports.SignUp = async (req, res) => {
           name: newUser.fullName,
           email: newUser.email,
           subject: 'Email verification',
-          htmlContent: signUpTemplete(newUser.fullName, newUser.otp),
+          htmlContent: signUpTemplete(newUser.fullName, otp),
         };
     
         await sendEmail(emailContent);
@@ -220,7 +220,7 @@ exports.resendOTP = async (req, res) => {
           subject: 'Email Verification OTP',
           email: user.email,
           name: user.fullName,
-          htmlContent: signUpTemplete(user.fullName, user.otp)
+          htmlContent: signUpTemplete(user.fullName, otp)
         };
     
         user.otp = otp;

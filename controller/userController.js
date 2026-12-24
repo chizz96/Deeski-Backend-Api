@@ -37,7 +37,6 @@ exports.SignUp = async (req, res) => {
           password: hashedPassword,
           otp,
           otpExpiresAt,
-          role
         };
     
         const newUser = await User.create(data);

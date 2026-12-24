@@ -46,52 +46,50 @@ try {
     };
 
 
-
-
-
-
- exports.getAllSubcategories = async (req, res) => {
+exports.getAllSubcategories = async (req, res) => {
 try {
-const subcategories = await Subcategory.findAll();
+  const subcategories = await Subcategory.findAll();
 
-return res.status(200).json({
-message: 'Subcategories retrieved successfully',
-data: subcategories
-});
+  const response ={
+    name: subcategories.name
+  }
+
+  return res.status(200).json({
+    message: 'Subcategories retrieved successfully',
+    data: response
+  });
 
 } catch (error) {
-return res.status(500).json({
-message: error.message
-});
-}
+    return res.status(500).json({
+    message: error.message
+    });
+  }
 };
 
 
 
-
-
 exports.getSingleSubcategory = async (req, res) => {
-try {
-const { id } = req.params;
+  try {
+    const { id } = req.params;
 
-const subcategory = await Subcategory.findByPk(id);
+    const subcategory = await Subcategory.findByPk(id);
 
-if (!subcategory) {
-return res.status(404).json({
-message: 'Subcategory not found'
-});
-}
+    if (!subcategory) {
+      return res.status(404).json({
+      message: 'Subcategory not found'
+      });
+    }
 
-return res.status(200).json({
-message: 'Subcategory retrieved successfully',
-data: subcategory
-});
+    return res.status(200).json({
+      message: 'Subcategory retrieved successfully',
+      data: subcategory
+    });
 
-} catch (error) {
-return res.status(500).json({
-message: error.message
-});
-}
+  } catch (error) {
+      return res.status(500).json({
+      message: error.message
+    });
+  }
 };
 
 
@@ -100,37 +98,37 @@ message: error.message
 
 exports.updateSubcategory = async (req, res) => {
 try {
-const { id } = req.params;
-const { name, categoryId } = req.body;
+  const { id } = req.params;
+  const { name, categoryId } = req.body;
 
-const subcategory = await Subcategory.findByPk(id);
+  const subcategory = await Subcategory.findByPk(id);
 
-if (!subcategory) {
+  if (!subcategory) {
 
-return res.status(404).json({
-message: 'Subcategory not found'
-});
-}
+    return res.status(404).json({
+      message: 'Subcategory not found'
+    });
+  }
 
-const categoryExists = await Category.findByPk(categoryId);
+  const categoryExists = await Category.findByPk(categoryId);
 
-if (!categoryExists) {
-return res.status(404).json({
-message: 'Category not found'
-});
-}
+  if (!categoryExists) {
+    return res.status(404).json({
+      message: 'Category not found'
+    });
+  }
 
-const data = {
-name: name || subcategory.name,
-};
+  const data = {
+  name: name || subcategory.name,
+  };
 
 
-const updatedSubcategory = await subcategory.update(data);
+  const updatedSubcategory = await subcategory.update(data);
 
-return res.status(200).json({
-message: 'Subcategory Updated Successfully',
-data: updatedSubcategory
-});
+  return res.status(200).json({
+    message: 'Subcategory Updated Successfully',
+    data: updatedSubcategory
+  });
 
 
 } catch (error) {

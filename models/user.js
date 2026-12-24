@@ -23,6 +23,14 @@ module.exports = (sequelize, DataTypes) => {
         onUpdate: "CASCADE",
         onDelete: "CASCADE"
     })
+
+    User.hasOne(models.UserProfile, {
+      foreignKey: 'userId',
+      as: 'cart',
+      onUpdate: "CASCADE",
+      onDelete: "CASCADE"
+    })
+
     }
   }
   User.init({
@@ -53,6 +61,10 @@ module.exports = (sequelize, DataTypes) => {
     },
     otpExpiresAt: {
       type: DataTypes.DATE
+    },
+    role:{
+      type:DataTypes.ENUM('Customer', 'Admin'),
+      defaultValue: 'Customer'
     },
     createdAt: {
       allowNull: false,

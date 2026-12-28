@@ -111,46 +111,51 @@ exports.SignUp = async (req, res) => {
     };
     
 exports.verifyEmail = async (req, res) => {
-      try {
-        const { email, otp } = req.body;
-        const user = await User.findOne({where: {email} });
-        if (!user) {
-          return res.status(404).json({
-            message: 'User not found',
-          });
-        }
-    
-        if (user.isVerified) {
-          return res.status(400).json({
-            message: 'User is already verified, please proceed to login',
-          });
-        }
-    
-        if (!user.otp || user.otp !== otp || user.otpExpiresAt < new Date()) {
-          return res.status(400).json({
-            message: 'Invalid OTP or Expired',
-          });
-        }
-    
-        user.isVerified = true;
-        user.otp = null;
-        user.otpExpiresAt = null;
-    
-        await user.save();
-    
-        res.status(200).json({
-          message: 'Account verified successfully',
-          data: {
-            fullName: user.fullName,
-            email: user.email,
-          },
-        });
-      } catch (error) {
-        res.status(500).json({
-          message: error.message,
-        });
-      }
-    };
+  try {
+    const { email, otp } = req.body;
+    const user = await User.findOne({where: {email} });
+    if (!user) {
+      return res.status(404).json({
+        message: 'User not found',
+      });
+    }
+
+    if (user.isverified) {
+      return res.status(400).json({
+        message: 'User is already verified, please proceed to login',
+      });
+    }
+
+      if(user.otp != otp){
+        return res.status(400).json({message:`invalid Otp`})
+    }
+
+
+    if (user.otpExpiresAt < new Date()) {
+      return res.status(400).json({
+        message: 'Invalid OTP or Expired',
+      });
+    }
+
+    user.isverified = true;
+    user.otp = null;
+    user.otpExpiresAt = null;
+
+    await user.save();
+
+    res.status(200).json({
+      message: 'Account verified successfully',
+      data: {
+        fullName: user.fullName,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
     
 exports.forgotPassword = async (req, res) => {
       try {
@@ -203,7 +208,7 @@ exports.resendOTP = async (req, res) => {
           });
         }
     
-        if (user.isVerified) {
+        if (user.isverified) {
           return res.status(400).json({
             message: 'User is already verified',
           });
@@ -398,4 +403,5 @@ exports.getAllUser = async(req, res)=>{
           })
     }
 }
+
 
